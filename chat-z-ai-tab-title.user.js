@@ -3,7 +3,7 @@
 // @namespace    https://github.com/endolith/Z.ai-Chat-Tab-Title
 // @version      1.0.0
 // @description  Prepends the active conversation title to the browser tab title on chat.z.ai (e.g. "Chat Title - Z.ai")
-// @author       Arena.AI/endolith
+// @author       endolith
 // @match        https://chat.z.ai/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=chat.z.ai
 // @license      MIT
