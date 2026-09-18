@@ -1,11 +1,16 @@
 // ==UserScript==
 // @name         Z.ai Chat - Prepend Chat Title to Tab Title
-// @namespace    https://github.com/
+// @namespace    https://github.com/endolith/Z.ai-Chat-Tab-Title
 // @version      1.0.0
 // @description  Prepends the active conversation title to the browser tab title on chat.z.ai (e.g. "Chat Title - Z.ai")
-// @author       Arena
+// @author       Arena.AI/endolith
 // @match        https://chat.z.ai/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=chat.z.ai
+// @license      MIT
+// @homepageURL  https://github.com/endolith/Z.ai-Chat-Tab-Title
+// @supportURL   https://github.com/endolith/Z.ai-Chat-Tab-Title/issues
+// @downloadURL  https://raw.githubusercontent.com/endolith/Z.ai-Chat-Tab-Title/main/chat-z-ai-tab-title.user.js
+// @updateURL    https://raw.githubusercontent.com/endolith/Z.ai-Chat-Tab-Title/main/chat-z-ai-tab-title.user.js
 // @grant        none
 // @run-at       document-start
 // ==/UserScript==
