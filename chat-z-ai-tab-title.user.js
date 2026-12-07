@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Z.ai Chat - Prepend Chat Title to Tab Title
 // @namespace    https://github.com/endolith/Z-ai-Chat-Tab-Title
-// @version      1.0.1
+// @version      1.0.2
 // @description  Prepends the active conversation title to the browser tab title on chat.z.ai (e.g. "Chat Title - Z.ai")
 // @author       endolith
 // @match        https://chat.z.ai/*
@@ -59,14 +59,33 @@
     function extractChatTitle() {
         const chatId = getChatIdFromUrl();
 
-        // 1. Direct selectors for the selected chat item text
+        // 1. Direct selectors for the selected chat item text.
+        // The sidebar markup changed: items are now <li> rows inside
+        // .AgentChatList and the active row is marked with data-active="true"
+        // (shadcn's SidebarMenuButton renders data-active="false" on inactive
+        // rows, so match the value, not just the attribute). Older markup used
+        // data-selected / aria-selected. The title lives in `.truncate`.
         const activeSelectors = [
-            'button[data-selected="true"] div[dir="auto"]',
-            '[data-selected="true"] div[dir="auto"]',
+            '.AgentChatList [data-active="true"] .truncate',
+            '.AgentChatList [data-active="true"] [dir="auto"]',
+            '#sidebar [data-active="true"] .truncate',
+            '#sidebar [data-active="true"] [dir="auto"]',
+            'button[data-active="true"] .truncate',
+            'button[data-active="true"] [dir="auto"]',
+            '[data-active="true"] .truncate',
+            '[data-active="true"] [dir="auto"]',
+            '.AgentChatList [data-active]:not([data-active="false"]) .truncate',
+            '#sidebar [data-active]:not([data-active="false"]) .truncate',
             'button[data-selected="true"] .truncate',
+            'button[data-selected="true"] [dir="auto"]',
             '[data-selected="true"] .truncate',
-            '[aria-selected="true"] div[dir="auto"]',
-            '[aria-selected="true"] .truncate'
+            '[data-selected="true"] [dir="auto"]',
+            '[aria-selected="true"] .truncate',
+            '[aria-selected="true"] [dir="auto"]',
+            '[aria-current="page"] .truncate',
+            '[aria-current="page"] [dir="auto"]',
+            '.AgentChatList [data-active="true"]',
+            '#sidebar [data-active="true"]'
         ];
 
         for (const selector of activeSelectors) {
@@ -108,7 +127,13 @@
         }
 
         // 3. Fallback: inspect any selected container element and strip nested menu buttons
-        const activeContainer = document.querySelector('button[data-selected="true"], [data-selected="true"]');
+        const activeContainer = document.querySelector(
+            'button[data-selected="true"], [data-selected="true"], ' +
+            '[aria-selected="true"], [aria-current="page"], ' +
+            '.AgentChatList [data-active="true"], #sidebar [data-active="true"], ' +
+            '.AgentChatList [data-active]:not([data-active="false"]), ' +
+            '#sidebar [data-active]:not([data-active="false"])'
+        );
         if (activeContainer) {
             const clone = activeContainer.cloneNode(true);
             // Remove dropdown menu triggers, buttons, and icons
@@ -197,7 +222,10 @@
                     const el = m.target;
                     // Check if mutation relates to sidebar, selected attributes, or text
                     if (
+                        el.hasAttribute?.('data-active') ||
                         el.hasAttribute?.('data-selected') ||
+                        el.hasAttribute?.('aria-selected') ||
+                        el.hasAttribute?.('aria-current') ||
                         el.getAttribute?.('dir') === 'auto' ||
                         el.classList?.contains('truncate') ||
                         el.id === 'sidebar' ||
@@ -217,7 +245,9 @@
         bodyObserver.observe(root, {
             childList: true,
             subtree: true,
-            characterData: true
+            characterData: true,
+            attributes: true,
+            attributeFilter: ['data-active', 'data-selected', 'aria-selected', 'aria-current']
         });
     }
 

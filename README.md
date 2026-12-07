@@ -37,7 +37,7 @@ This is a Tampermonkey/Violentmonkey script that prepends the active conversatio
 
 The script uses multiple strategies to extract the chat title:
 
-1. **Active Sidebar Selectors**: Looks for elements with `data-selected="true"` or `aria-selected="true"` attributes
+1. **Active Sidebar Selectors**: Looks for the active row in the sidebar (marked `data-active="true"`, or the older `data-selected="true"` / `aria-selected="true"` attributes) and reads its `.truncate` title text
 2. **URL-based Extraction**: Extracts the chat ID from the URL and finds matching sidebar elements
 3. **Fallback Container Inspection**: Clones the active container and strips out menu buttons and icons to extract clean text
 
